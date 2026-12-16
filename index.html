@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUNDIK MODS — Каталог модов</title>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --card: #1a1d27;
+            --accent: #6c5ce7;
+            --accent-glow: rgba(108, 92, 231, 0.4);
+            --green: #00b894;
+            --text: #f1f2f6;
+            --muted: #8b92a5;
+            --border: #2c3142;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px 15px 50px;
+        }
+        .container { max-width: 540px; margin: 0 auto; }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #a29bfe, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .admin-toggle {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .admin-panel {
+            display: none;
+            background: var(--card);
+            border: 1px solid var(--accent);
+            box-shadow: 0 8px 25px var(--accent-glow);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .admin-panel.active { display: block; }
+        .admin-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #a29bfe; }
+        .file-drop {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.02);
+        }
+        input[type="file"], input[type="password"] { width: 100%; color: var(--text); font-size: 14px; }
+        input[type="password"], textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        textarea { min-height: 75px; resize: vertical; }
+        .btn-upload {
+            background: linear-gradient(135deg, #6c5ce7, #5f27cd);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        .btn-upload:disabled { opacity: 0.6; }
+        .search-box { margin-bottom: 18px; }
+        .search-input {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+        ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        li {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .file-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(108, 92, 231, 0.15);
+            color: #a29bfe;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .file-meta { overflow: hidden; }
+        .file-name { font-weight: 700; font-size: 16px; word-break: break-word; display: block; margin-bottom: 4px; }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.07);
+            color: var(--muted);
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .file-desc {
+            background: rgba(0, 0, 0, 0.25);
+            border-left: 3px solid var(--accent);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.45;
+            color: #d1d5db;
+            margin-bottom: 14px;
+            white-space: pre-wrap;
+        }
+        .btn-dl {
+            background: var(--green);
+            color: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 20px;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px dashed var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">⚡ FUNDIK MODS</div>
+        <button class="admin-toggle" onclick="toggleAdmin()">🔒 Админ</button>
+    </header>
+
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-title">Загрузка нового файла (до 2 ГБ)</div>
+        <input type="password" id="tokenInput" placeholder="Вставьте ваш GitHub токен (ghp_...)" onchange="saveToken()">
+        <div class="file-drop">
+            <input type="file" id="fileInput">
+        </div>
+        <textarea id="descInput" placeholder="Описание мода..."></textarea>
+        <button class="btn-upload" id="uploadBtn" onclick="uploadToGitHub()">Опубликовать файл</button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по названию или описанию..." oninput="filterMods()">
+    </div>
+
+    <ul id="fileList">
+        <li class="empty">Загрузка каталога...</li>
+    </ul>
+</div>
+
+<script>
+    const GITHUB_USER = 'fundik-prog';
+    const GITHUB_REPO = 'my-mods';
+    const API_BASE = 'https://' + 'api.github' + '.com/repos/' + GITHUB_USER + '/' + GITHUB_REPO + '/releases';
+
+    let allItems = [];
+    document.getElementById('tokenInput').value = localStorage.getItem('gh_admin_token') || '';
+
+    function saveToken() {
+        localStorage.setItem('gh_admin_token', document.getElementById('tokenInput').value.trim());
+    }
+
+    function toggleAdmin() {
+        document.getElementById('adminPanel').classList.toggle('active');
+    }
+
+    function formatSize(bytes) {
+        if (!bytes) return '';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
+        if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+        return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' ГБ';
+    }
+
+    function getExt(filename) {
+        const parts = filename.split('.');
+        return parts.length > 1 ? parts.pop().toUpperCase().slice(0, 4) : 'FILE';
+    }
+
+    async function getLatestRelease(token) {
+        const headers = token ? { 'Authorization': 'token ' + token } : {};
+        const res = await fetch(API_BASE, { headers });
+        const releases = await res.json();
+        return releases[0];
+    }
+
+    async function uploadToGitHub() {
+        const token = document.getElementById('tokenInput').value.trim();
+        const fileInput = document.getElementById('fileInput');
+        const descInput = document.getElementById('descInput');
+        const btn = document.getElementById('uploadBtn');
+        const file = fileInput.files[0];
+
+        if (!token) return alert('Вставьте токен (ghp_...) в верхнее поле!');
+        if (!file) return alert('Выберите файл!');
+
+        saveToken();
+        btn.disabled = true;
+        btn.innerText = 'Загрузка... Не закрывайте страницу';
+
+        try {
+            const release = await getLatestRelease(token);
+            if (!release) throw new Error('Не найден релиз в репозитории!');
+
+            const cleanName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.\-_]/g, '');
+            const uploadUrl = release.upload_url.replace('{?name,label}', '') + '?name=' + encodeURIComponent(cleanName);
+
+            const uploadRes = await fetch(uploadUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'token ' + token,
+                    'Content-Type': 'application/octet-stream'
+                },
+                body: file
+            });
+
+            if (!uploadRes.ok) throw new Error('Ошибка загрузки (проверьте токен)');
+
+            let descriptions = {};
+            try { descriptions = JSON.parse(release.body || '{}'); } catch (e) {}
+            descriptions[cleanName] = {
+                originalName: file.name,
+                desc: descInput.value.trim()
+            };
+
+            await fetch(API_BASE + '/' + release.id, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': 'token ' + token,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ body: JSON.stringify(descriptions) })
+            });
+
+            fileInput.value = '';
+            descInput.value = '';
+alert('Файл успешно опубликован!');
+loadFiles();
+} catch (err) {
+alert(err.message);
+}
+btn.disabled = false;
+btn.innerText = 'Опубликовать файл';
+}
+async function loadFiles() {
+const list = document.getElementById('fileList');
+try {
+const res = await fetch(API_BASE);
+const releases = await res.json();
+const release = releases[0];
+if (!release || !release.assets || release.assets.length === 0) {
+list.innerHTML = 'Пока нет опубликованных модов';
+return;
+}
+let descriptions = {};
+try { descriptions = JSON.parse(release.body || '{}'); } catch (e) {}
+allItems = release.assets.slice().reverse().map(asset => {
+const info = descriptions[asset.name] || { originalName: asset.name, desc: '' };
+return {
+name: info.originalName,
+desc: info.desc,
+size: asset.size,
+url: asset.browser_download_url
+};
+});
+renderList(allItems);
+} catch (e) {
+list.innerHTML = 'Не удалось загрузить список файлов';
+}
+}
+function renderList(items) {
+const list = document.getElementById('fileList');
+if (items.length === 0) {
+list.innerHTML = 'Ничего не найдено';
+return;
+}
+list.innerHTML = '';
+items.forEach(item => {
+const descHTML = item.desc ? '' + escapeHTML(item.desc) + '' : '';
+const li = document.createElement('li');
+li.innerHTML = '' + getExt(item.name) + '' + escapeHTML(item.name) + '' + formatSize(item.size) + '' + descHTML + '⬇ Скачать файл';
+list.appendChild(li);
+});
+}
+function filterMods() {
+const q = document.getElementById('searchInput').value.toLowerCase();
+const filtered = allItems.filter(i =>
+i.name.toLowerCase().includes(q) || (i.desc && i.desc.toLowerCase().includes(q))
+);
+renderList(filtered);
+}
+function escapeHTML(str) {
+if (!str) return '';
+return str.replace(/[&<>'"]/g, tag => ({
+'&': '&', '<': '<', '>': '>', "'": ''', '"': '"'
+}[tag]));
+}
+loadFiles();
+
+<FollowUp>
+Пришлите **скриншот после нажатия зелёной кнопки `Commit changes...`**, чтобы я показал, где включить публикацию сайта.
+</FollowUp>  
