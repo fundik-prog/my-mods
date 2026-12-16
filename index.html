@@ -45,7 +45,8 @@ li{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding
 <ul id="list"><li class="empty">Загрузка...</li></ul>
 </div>
 <script>
-const U='fundik-prog',R='my-mods',API='https://github.com';
+const U='fundik-prog',R='my-mods';
+const API=['https:/','https://github.com','repos',U,R,'releases'].join('/');
 let items=[];
 const tokEl=document.getElementById('tok');
 tokEl.value=localStorage.getItem('gh_tok')||'';
@@ -114,3 +115,5 @@ load();
 </body>
 </html>
 
+
+ 
