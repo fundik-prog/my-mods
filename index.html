@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -19,17 +19,19 @@ header::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;b
 .search-input{width:100%;background:rgba(20,23,34,0.85);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:13px 16px;border-radius:14px;font-size:14px;outline:none;transition:0.2s}
 .search-input:focus{border-color:#00e5ff;box-shadow:0 0 15px rgba(0,229,255,0.15)}
 
-.sec-title{font-size:12px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding-left:4px}
+.sec-title{font-size:12px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding-left:4px;display:flex;justify-content:space-between}
 
 .card{background:rgba(20,23,34,0.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,0.35);position:relative;overflow:hidden;transition:0.2s}
 .card:hover{border-color:rgba(124,77,255,0.45)}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff);opacity:0.7}
 .card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .icon{width:46px;height:46px;background:linear-gradient(135deg,rgba(124,77,255,0.25),rgba(0,229,255,0.15));border:1px solid rgba(0,229,255,0.3);color:#00e5ff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
 .title{font-size:17px;font-weight:800;margin-bottom:4px;line-height:1.25}
 .size{display:inline-block;background:rgba(0,229,255,0.12);color:#00e5ff;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:700}
-.desc{background:rgba(0,0,0,0.35);border-left:3px solid #7c4dff;padding:11px 13px;border-radius:10px;font-size:14px;color:#e2e8f0;margin-bottom:16px;line-height:1.45}
+.desc{background:rgba(0,0,0,0.35);border-left:3px solid #7c4dff;padding:11px 13px;border-radius:10px;font-size:14px;color:#e2e8f0;margin-bottom:16px;line-height:1.45;white-space:pre-wrap}
 .btn{display:block;text-align:center;background:linear-gradient(135deg,#00c853,#00e676);color:#042411;padding:13px;border-radius:12px;font-weight:900;text-decoration:none;font-size:15px;box-shadow:0 4px 15px rgba(0,230,118,0.25);transition:0.2s}
 .btn:active{transform:scale(0.98)}
+.empty{text-align:center;color:#94a3b8;padding:35px 20px;background:rgba(20,23,34,0.85);border:1px dashed rgba(255,255,255,0.1);border-radius:20px;font-size:14px}
 
 footer{margin-top:28px;text-align:center;padding:20px 16px;background:rgba(20,23,34,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,0.35)}
 .sup-text{font-size:13.5px;color:#cbd5e1;margin-bottom:12px;line-height:1.4}
@@ -51,23 +53,10 @@ footer{margin-top:28px;text-align:center;padding:20px 16px;background:rgba(20,23
   <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по модам и приложениям..." oninput="filterCards()">
 </div>
 
-<div class="sec-title">Доступные файлы</div>
+<div class="sec-title"><span>Доступные файлы</span><span id="countText">Загрузка...</span></div>
 
 <div id="cardsContainer">
-
-  <!-- КАРТОЧКА 1 -->
-  <div class="card">
-    <div class="card-top">
-      <div class="icon">APK</div>
-      <div>
-        <div class="title">Granny Legacy (Mod Menu)</div>
-        <div class="size">302 МБ • Android</div>
-      </div>
-    </div>
-    <div class="desc">Мод-меню для Granny Legacy: открыты все функции, бессмертие и дополнительные настройки.</div>
-    <a id="mod1" href="#" target="_blank" class="btn">⬇ Скачать файл</a>
-  </div>
-
+  <div class="empty">Загрузка модов из облака...</div>
 </div>
 
 <footer>
@@ -79,19 +68,73 @@ footer{margin-top:28px;text-align:center;padding:20px 16px;background:rgba(20,23
 </div>
 
 <script>
-document.getElementById('mod1').href = ['https:/','drive.google.com','file','d','1DXyNiMDJQ_mBLFwmmmhJVcagYAwXmvOA','view?usp=drivesdk'].join('/');
 document.getElementById('tgLink').href = ['https:/','t.me','pesiter1420'].join('/');
+const SHEET_ID = '1uByME3upLj_fg9lPqIdn5Nu7uupnmMru4Y0XgUTtoFE';
+const SHEET_URL = ['https:/','docs.google.com','spreadsheets','d',SHEET_ID,'gviz','tq?tqx=out:json'].join('/');
+
+let allMods = [];
+
+function esc(s) {
+  return s ? String(s).replace(/[&<>'"]/g, t => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t])) : '';
+}
+
+function fixUrl(u) {
+  if (!u) return '#';
+  return u.startsWith('http') ? u : 'https://' + u;
+}
+
+async function loadMods() {
+  const box = document.getElementById('cardsContainer');
+  const cnt = document.getElementById('countText');
+  try {
+    const res = await fetch(SHEET_URL);
+    const text = await res.text();
+    const json = JSON.parse(text.substring(47).slice(0, -2));
+    const rows = json.table.rows;
+
+    allMods = [];
+    rows.forEach(r => {
+      if (!r.c) return;
+      const title = r.c[0] && r.c[0].v ? String(r.c[0].v).trim() : '';
+      const size = r.c[1] && r.c[1].v ? String(r.c[1].v).trim() : '';
+      const desc = r.c[2] && r.c[2].v ? String(r.c[2].v).trim() : '';
+      const url = r.c[3] && r.c[3].v ? String(r.c[3].v).trim() : '';
+      if (title && title.toLowerCase() !== 'title' && url) {
+        allMods.push({ title, size, desc, url: fixUrl(url) });
+      }
+    });
+
+    allMods.reverse();
+    cnt.innerText = 'Всего: ' + allMods.length;
+    drawCards(allMods);
+  } catch (e) {
+    cnt.innerText = 'Ошибка';
+    box.innerHTML = '<div class="empty">Не удалось загрузить список. Проверьте, что в таблице включён доступ «Все, у кого есть ссылка».</div>';
+  }
+}
+
+function drawCards(list) {
+  const box = document.getElementById('cardsContainer');
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">Модов пока нет</div>';
+    return;
+  }
+  box.innerHTML = list.map(m => {
+    const sizeHTML = m.size ? '<div class="size">' + esc(m.size) + '</div>' : '';
+    const descHTML = m.desc ? '<div class="desc">' + esc(m.desc) + '</div>' : '';
+    return '<div class="card"><div class="card-top"><div class="icon">APK</div><div><div class="title">' + esc(m.title) + '</div>' + sizeHTML + '</div></div>' + descHTML + '<a href="' + esc(m.url) + '" target="_blank" class="btn">⬇ Скачать файл</a></div>';
+  }).join('');
+}
 
 function filterCards() {
   const q = document.getElementById('searchInput').value.toLowerCase();
-  const cards = document.querySelectorAll('.card');
-  cards.forEach(card => {
-    const text = card.innerText.toLowerCase();
-    card.style.display = text.includes(q) ? 'block' : 'none';
-  });
+  const filtered = allMods.filter(m =>
+    m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q)
+  );
+  drawCards(filtered);
 }
+
+loadMods();
 </script>
 </body>
 </html>
-
-
