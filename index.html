@@ -3,36 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FUNDIK MODS — Каталог модов</title>
+<title>FUNDIK MODS — Каталог модов и приложений</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#1f183d 0%,#090a0f 65%);color:#fff;min-height:100vh;padding:20px 15px 50px}
-.wrap{max-width:500px;margin:0 auto}
-header{text-align:center;padding:18px;background:rgba(20,23,34,0.85);backdrop-filter:blur(12px);border-radius:18px;margin-bottom:22px;border:1px solid rgba(255,255,255,0.08);box-shadow:0 8px 25px rgba(0,0,0,0.4)}
-.logo{font-size:22px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:12px;color:#94a3b8;margin-top:4px;font-weight:600}
-.card{background:rgba(20,23,34,0.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,0.35);position:relative;overflow:hidden}
-.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff)}
-.title{font-size:18px;font-weight:800;margin-bottom:6px}
-.size{display:inline-block;background:rgba(0,229,255,0.12);color:#00e5ff;font-size:12px;padding:3px 9px;border-radius:6px;font-weight:700;margin-bottom:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#221947 0%,#08090d 60%);color:#fff;min-height:100vh;padding:20px 15px 50px}
+.wrap{max-width:520px;margin:0 auto}
+
+header{text-align:center;padding:24px 18px;background:rgba(20,23,34,0.85);backdrop-filter:blur(14px);border-radius:22px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.09);box-shadow:0 10px 30px rgba(0,0,0,0.45);position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff,#00e676)}
+.logo{font-size:24px;font-weight:900;letter-spacing:0.5px;background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.author-badge{display:inline-block;margin-top:6px;background:rgba(124,77,255,0.2);border:1px solid rgba(124,77,255,0.45);color:#d1c4e9;font-size:12px;font-weight:800;padding:4px 12px;border-radius:20px;letter-spacing:0.4px}
+.about{font-size:13.5px;color:#cbd5e1;margin-top:14px;line-height:1.5;background:rgba(0,0,0,0.28);padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.05)}
+
+.search-box{margin-bottom:18px}
+.search-input{width:100%;background:rgba(20,23,34,0.85);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:13px 16px;border-radius:14px;font-size:14px;outline:none;transition:0.2s}
+.search-input:focus{border-color:#00e5ff;box-shadow:0 0 15px rgba(0,229,255,0.15)}
+
+.sec-title{font-size:12px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding-left:4px}
+
+.card{background:rgba(20,23,34,0.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,0.35);position:relative;overflow:hidden;transition:0.2s}
+.card:hover{border-color:rgba(124,77,255,0.45)}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.icon{width:46px;height:46px;background:linear-gradient(135deg,rgba(124,77,255,0.25),rgba(0,229,255,0.15));border:1px solid rgba(0,229,255,0.3);color:#00e5ff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
+.title{font-size:17px;font-weight:800;margin-bottom:4px;line-height:1.25}
+.size{display:inline-block;background:rgba(0,229,255,0.12);color:#00e5ff;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:700}
 .desc{background:rgba(0,0,0,0.35);border-left:3px solid #7c4dff;padding:11px 13px;border-radius:10px;font-size:14px;color:#e2e8f0;margin-bottom:16px;line-height:1.45}
-.btn{display:block;text-align:center;background:linear-gradient(135deg,#00c853,#00e676);color:#042411;padding:13px;border-radius:12px;font-weight:900;text-decoration:none;font-size:15px;box-shadow:0 4px 15px rgba(0,230,118,0.25)}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,#00c853,#00e676);color:#042411;padding:13px;border-radius:12px;font-weight:900;text-decoration:none;font-size:15px;box-shadow:0 4px 15px rgba(0,230,118,0.25);transition:0.2s}
+.btn:active{transform:scale(0.98)}
+
+footer{margin-top:28px;text-align:center;padding:20px 16px;background:rgba(20,23,34,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,0.35)}
+.sup-text{font-size:13.5px;color:#cbd5e1;margin-bottom:12px;line-height:1.4}
+.btn-tg{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#24A1DE,#0088cc);color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 4px 15px rgba(36,161,222,0.3);transition:0.2s}
+.btn-tg:active{transform:scale(0.97)}
+.copy{font-size:11px;color:#64748b;margin-top:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
   <div class="logo">⚡ FUNDIK MODS</div>
-  <div class="sub">Официальный каталог модов</div>
+  <div class="author-badge">by Фунтик Mods</div>
+  <div class="about">Добро пожаловать! Здесь регулярно публикуются проверенные моды, взломы и интересные приложения для Android. Все файлы проверены и доступны для свободного скачивания.</div>
 </header>
 
-<div class="card">
-  <div class="title">Granny Legacy (Mod Menu)</div>
-  <div class="size">302 МБ • APK</div>
-  <div class="desc">Мод-меню для Granny Legacy: открыты все функции, бессмертие и дополнительные настройки.</div>
-  <a href="https://drive.google.com/file/d/1DXyNiMDJQ_mBLFwmmmhJVcagYAwXmvOA/view?usp=drivesdk" target="_blank" class="btn">⬇ Скачать файл</a>
+<div class="search-box">
+  <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по модам и приложениям..." oninput="filterCards()">
 </div>
 
+<div class="sec-title">Доступные файлы</div>
+
+<div id="cardsContainer">
+
+  <!-- КАРТОЧКА 1 -->
+  <div class="card">
+    <div class="card-top">
+      <div class="icon">APK</div>
+      <div>
+        <div class="title">Granny Legacy (Mod Menu)</div>
+        <div class="size">302 МБ • Android</div>
+      </div>
+    </div>
+    <div class="desc">Мод-меню для Granny Legacy: открыты все функции, бессмертие и дополнительные настройки.</div>
+    <a id="mod1" href="#" target="_blank" class="btn">⬇ Скачать файл</a>
+  </div>
+
 </div>
+
+<footer>
+  <div class="sup-text">Возникли вопросы, не работает ссылка или нужна дополнительная поддержка? Напишите мне в Telegram:</div>
+  <a id="tgLink" href="#" target="_blank" class="btn-tg">✈️ Написать @pesiter1420</a>
+  <div class="copy">© 2026 by Фунтик Mods • Все права защищены</div>
+</footer>
+
+</div>
+
+<script>
+document.getElementById('mod1').href = ['https:/','drive.google.com','file','d','1DXyNiMDJQ_mBLFwmmmhJVcagYAwXmvOA','view?usp=drivesdk'].join('/');
+document.getElementById('tgLink').href = ['https:/','t.me','pesiter1420'].join('/');
+
+function filterCards() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(q) ? 'block' : 'none';
+  });
+}
+</script>
 </body>
 </html>
+
+
