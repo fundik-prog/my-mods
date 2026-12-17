@@ -5,140 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUNDIK MODS — Каталог модов</title>
 <style>
-:root{--bg:#090a0f;--card:rgba(24,27,38,0.85);--acc:#7c4dff;--acc2:#00e5ff;--grn:#00e676;--txt:#ffffff;--mut:#94a3b8;--brd:rgba(255,255,255,0.08)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#1a1635 0%,var(--bg) 65%);color:var(--txt);min-height:100vh;padding:20px 15px 60px}
-.wrap{max-width:540px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;padding:14px 18px;background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--brd);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
-.logo{font-size:20px;font-weight:900;letter-spacing:0.5px;background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:8px}
-.btn-adm{background:rgba(124,77,255,0.15);border:1px solid rgba(124,77,255,0.4);color:#d1c4e9;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:0.2s}
-.btn-adm:active{transform:scale(0.95)}
-.panel{display:none;background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--acc);box-shadow:0 0 25px rgba(124,77,255,0.25);border-radius:18px;padding:20px;margin-bottom:22px}
-.panel.open{display:block;animation:fadeIn 0.25s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-.p-title{font-size:15px;font-weight:800;color:#00e5ff;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px}
-input,textarea{width:100%;background:rgba(9,10,15,0.8);border:1px solid var(--brd);color:var(--txt);padding:13px 15px;border-radius:12px;margin-bottom:12px;font-size:14px;outline:none;transition:0.2s}
-input:focus,textarea:focus{border-color:var(--acc2);box-shadow:0 0 12px rgba(0,229,255,0.15)}
-textarea{min-height:80px;resize:vertical;font-family:inherit}
-.btn-up{background:linear-gradient(135deg,#7c4dff,#00b0ff);color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:800;width:100%;cursor:pointer;box-shadow:0 6px 20px rgba(124,77,255,0.4);transition:0.2s}
-.btn-up:disabled{opacity:0.5;cursor:not-allowed}
-.search-wrap{position:relative;margin-bottom:18px}
-.search-wrap input{padding-left:16px;margin-bottom:0;background:var(--card);backdrop-filter:blur(10px)}
-.stats{font-size:12px;color:var(--mut);margin-bottom:12px;padding-left:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
-ul{list-style:none;display:flex;flex-direction:column;gap:16px}
-li{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--brd);border-radius:18px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,0.3);transition:0.2s}
-li:hover{border-color:rgba(124,77,255,0.5)}
-.top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.ico{width:48px;height:48px;background:linear-gradient(135deg,rgba(124,77,255,0.25),rgba(0,229,255,0.15));border:1px solid rgba(124,77,255,0.3);color:#00e5ff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
-.info{overflow:hidden;flex:1}
-.name{font-weight:800;font-size:16px;word-break:break-word;display:block;margin-bottom:5px;line-height:1.3}
-.size{display:inline-block;background:rgba(0,229,255,0.1);color:#00e5ff;font-size:12px;padding:3px 9px;border-radius:6px;font-weight:700}
-.desc{background:rgba(0,0,0,0.35);border-left:3px solid var(--acc);padding:12px;border-radius:10px;font-size:14px;line-height:1.5;color:#e2e8f0;margin-bottom:16px;white-space:pre-wrap}
-.btn-dl{background:linear-gradient(135deg,#00c853,#00e676);color:#052e16;padding:13px;border-radius:12px;font-size:15px;font-weight:900;text-decoration:none;text-align:center;display:block;box-shadow:0 4px 15px rgba(0,230,118,0.25);transition:0.2s}
-.btn-dl:active{transform:scale(0.98)}
-.empty{text-align:center;color:var(--mut);padding:40px 20px;background:var(--card);border:1px dashed var(--brd);border-radius:18px;font-size:15px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#1f183d 0%,#090a0f 65%);color:#fff;min-height:100vh;padding:20px 15px 50px}
+.wrap{max-width:500px;margin:0 auto}
+header{text-align:center;padding:18px;background:rgba(20,23,34,0.85);backdrop-filter:blur(12px);border-radius:18px;margin-bottom:22px;border:1px solid rgba(255,255,255,0.08);box-shadow:0 8px 25px rgba(0,0,0,0.4)}
+.logo{font-size:22px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:12px;color:#94a3b8;margin-top:4px;font-weight:600}
+.card{background:rgba(20,23,34,0.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,0.35);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff)}
+.title{font-size:18px;font-weight:800;margin-bottom:6px}
+.size{display:inline-block;background:rgba(0,229,255,0.12);color:#00e5ff;font-size:12px;padding:3px 9px;border-radius:6px;font-weight:700;margin-bottom:12px}
+.desc{background:rgba(0,0,0,0.35);border-left:3px solid #7c4dff;padding:11px 13px;border-radius:10px;font-size:14px;color:#e2e8f0;margin-bottom:16px;line-height:1.45}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,#00c853,#00e676);color:#042411;padding:13px;border-radius:12px;font-weight:900;text-decoration:none;font-size:15px;box-shadow:0 4px 15px rgba(0,230,118,0.25)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="logo">⚡ FUNDIK MODS</div>
-<button class="btn-adm" id="admBtn">🔒 Админ</button>
+  <div class="logo">⚡ FUNDIK MODS</div>
+  <div class="sub">Официальный каталог модов</div>
 </header>
-<div class="panel" id="admPanel">
-<div class="p-title">Загрузка мода (до 2 ГБ)</div>
-<input type="password" id="tok" placeholder="Ваш GitHub токен (ghp_...)">
-<input type="file" id="fIn">
-<textarea id="dIn" placeholder="Описание мода (версия, особенности)..."></textarea>
-<button class="btn-up" id="upBtn">Опубликовать файл</button>
+
+<div class="card">
+  <div class="title">Granny Legacy (Mod Menu)</div>
+  <div class="size">302 МБ • APK</div>
+  <div class="desc">Мод-меню для Granny Legacy: открыты все функции, бессмертие и дополнительные настройки.</div>
+  <a href="https://drive.google.com/file/d/1DXyNiMDJQ_mBLFwmmmhJVcagYAwXmvOA/view?usp=drivesdk" target="_blank" class="btn">⬇ Скачать файл</a>
 </div>
-<div class="search-wrap">
-<input type="text" id="sIn" placeholder="🔍 Найти мод по названию или описанию...">
+
 </div>
-<div class="stats" id="stats">Загрузка каталога...</div>
-<ul id="list"><li class="empty">Подключение к серверу...</li></ul>
-</div>
-<script>
-const U='fundik-prog';
-const R='my-mods';
-const API='https://'+'api.'+'github.'+'com/repos/'+U+'/'+R+'/releases';
-let items=[];
-const tokEl=document.getElementById('tok');
-tokEl.value=localStorage.getItem('gh_tok')||'';
-tokEl.oninput=()=>localStorage.setItem('gh_tok',tokEl.value.trim());
-document.getElementById('admBtn').onclick=()=>document.getElementById('admPanel').classList.toggle('open');
-
-function fmt(b){
-if(!b)return'';
-if(b<1048576)return(b/1024).toFixed(1)+' КБ';
-if(b<1073741824)return(b/1048576).toFixed(2)+' МБ';
-return(b/1073741824).toFixed(2)+' ГБ';
-}
-function esc(s){return s?s.replace(/[&<>'"]/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t])):'';}
-
-async function load(){
-const l=document.getElementById('list');
-const st=document.getElementById('stats');
-try{
-const res=await fetch(API);
-const rels=await res.json();
-const rel=rels[0];
-if(!rel||!rel.assets||!rel.assets.length){
-st.innerText='Файлов в каталоге: 0';
-l.innerHTML='<li class="empty">Пока нет опубликованных модов</li>';
-return;
-}
-let d={};try{d=JSON.parse(rel.body||'{}')}catch(e){}
-items=rel.assets.slice().reverse().map(a=>{
-const i=d[a.name]||{originalName:a.name,desc:''};
-return{n:i.originalName,d:i.desc,s:a.size,u:a.browser_download_url};
-});
-st.innerText='Доступно модов: '+items.length;
-draw(items);
-}catch(e){
-st.innerText='Ошибка сети';
-l.innerHTML='<li class="empty">Ошибка загрузки списка</li>';
-}
-}
-
-function draw(arr){
-const l=document.getElementById('list');
-if(!arr.length){l.innerHTML='<li class="empty">Ничего не найдено</li>';return;}
-l.innerHTML=arr.map(x=>{
-const ext=x.n.split('.').pop().toUpperCase().slice(0,4);
-const desc=x.d?'<div class="desc">'+esc(x.d)+'</div>':'';
-return'<li><div class="top"><div class="ico">'+esc(ext)+'</div><div class="info"><span class="name">'+esc(x.n)+'</span><span class="size">'+fmt(x.s)+'</span></div></div>'+desc+'<a href="'+x.u+'" class="btn-dl">⬇ Скачать файл</a></li>';
-}).join('');
-}
-
-document.getElementById('sIn').oninput=e=>{
-const q=e.target.value.toLowerCase();
-draw(items.filter(x=>x.n.toLowerCase().includes(q)||(x.d&&x.d.toLowerCase().includes(q))));
-};
-
-document.getElementById('upBtn').onclick=async()=>{
-const t=tokEl.value.trim(),f=document.getElementById('fIn').files[0],btn=document.getElementById('upBtn');
-if(!t)return alert('Вставьте токен ghp_...');
-if(!f)return alert('Выберите файл!');
-btn.disabled=true;btn.innerText='Загрузка... Не закрывайте страницу';
-try{
-const rRes=await fetch(API,{headers:{'Authorization':'token '+t}});
-const rels=await rRes.json();
-const rel=rels[0];
-if(!rel)throw new Error('Релиз не найден');
-const cn=Date.now()+'_'+f.name.replace(/[^a-zA-Z0-9.\-_]/g,'');
-const uUrl=rel.upload_url.replace('{?name,label}','')+'?name='+encodeURIComponent(cn);
-const up=await fetch(uUrl,{method:'POST',headers:{'Authorization':'token '+t,'Content-Type':'application/octet-stream'},body:f});
-if(!up.ok)throw new Error('Ошибка загрузки (проверьте токен)');
-let d={};try{d=JSON.parse(rel.body||'{}')}catch(e){}
-d[cn]={originalName:f.name,desc:document.getElementById('dIn').value.trim()};
-await fetch(API+'/'+rel.id,{method:'PATCH',headers:{'Authorization':'token '+t,'Content-Type':'application/json'},body:JSON.stringify({body:JSON.stringify(d)})});
-document.getElementById('fIn').value='';document.getElementById('dIn').value='';
-alert('Файл опубликован!');load();
-}catch(e){alert(e.message);}
-btn.disabled=false;btn.innerText='Опубликовать файл';
-};
-load();
-</script>
 </body>
 </html>
