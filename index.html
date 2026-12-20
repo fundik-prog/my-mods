@@ -3,187 +3,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FUNDIK MODS — Каталог модов by Фунтик Mods</title>
+<title>FUNDIK MODS — by Фунтик Mods</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#06070a;background-image:radial-gradient(circle at 50% 0%,#281b54 0%,#06070a 55%),radial-gradient(circle at 90% 80%,#0b2938 0%,transparent 45%);color:#fff;min-height:100vh;padding:18px 14px 55px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#06070a;background-image:radial-gradient(circle at 50% 0%,#281b54 0%,#06070a 55%);color:#fff;min-height:100vh;padding:18px 14px 55px}
 .wrap{max-width:520px;margin:0 auto}
-
-header{text-align:center;padding:26px 18px 22px;background:rgba(18,21,32,0.82);backdrop-filter:blur(16px);border-radius:24px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.09);box-shadow:0 12px 35px rgba(0,0,0,0.55);position:relative;overflow:hidden}
-header::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff,#00e676,#00e5ff);background-size:200% 100%;animation:grad 4s linear infinite}
-@keyframes grad{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-.logo{font-size:26px;font-weight:900;letter-spacing:0.6px;background:linear-gradient(90deg,#00e5ff,#a29bfe,#7c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.author-badge{display:inline-block;margin-top:8px;background:linear-gradient(135deg,rgba(124,77,255,0.28),rgba(0,229,255,0.18));border:1px solid rgba(124,77,255,0.5);color:#e2d9f3;font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px;letter-spacing:0.4px}
-.about{font-size:13.5px;color:#cbd5e1;margin-top:15px;line-height:1.5;background:rgba(0,0,0,0.32);padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,0.05)}
-
-.search-box{margin-bottom:14px}
-.search-input{width:100%;background:rgba(18,21,32,0.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:14px 16px;border-radius:15px;font-size:14px;outline:none;transition:0.2s}
-.search-input:focus{border-color:#00e5ff;box-shadow:0 0 18px rgba(0,229,255,0.18)}
-
+header{text-align:center;padding:24px 18px;background:rgba(18,21,32,.88);border-radius:24px;margin-bottom:18px;border:1px solid rgba(255,255,255,.09);position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff,#00e676)}
+.logo{font-size:26px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#a29bfe,#7c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge-auth{display:inline-block;margin-top:8px;background:rgba(124,77,255,.25);border:1px solid rgba(124,77,255,.5);color:#e2d9f3;font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px}
+.about{font-size:13.5px;color:#cbd5e1;margin-top:14px;line-height:1.5;background:rgba(0,0,0,.32);padding:12px;border-radius:14px}
+.s-in{width:100%;background:rgba(18,21,32,.88);border:1px solid rgba(255,255,255,.1);color:#fff;padding:14px 16px;border-radius:15px;font-size:14px;outline:none;margin-bottom:14px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
-.chips::-webkit-scrollbar{display:none}
-.chip{background:rgba(18,21,32,0.85);border:1px solid rgba(255,255,255,0.09);color:#94a3b8;padding:8px 14px;border-radius:12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:0.2s}
-.chip.active{background:linear-gradient(135deg,#7c4dff,#5e35b1);color:#fff;border-color:#7c4dff;box-shadow:0 4px 14px rgba(124,77,255,0.4)}
-
-.sec-title{font-size:12px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding:0 4px;display:flex;justify-content:space-between;align-items:center}
-
-.card{background:rgba(18,21,32,0.88);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 10px 28px rgba(0,0,0,0.4);position:relative;overflow:hidden}
-.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff);opacity:0.75}
-.card-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
-.icon{width:48px;height:48px;background:linear-gradient(135deg,rgba(124,77,255,0.3),rgba(0,229,255,0.18));border:1px solid rgba(0,229,255,0.35);color:#00e5ff;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
-.meta{flex:1;overflow:hidden}
-.title{font-size:17px;font-weight:800;margin-bottom:5px;line-height:1.25;color:#f8fafc}
-.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.size{background:rgba(0,229,255,0.12);color:#00e5ff;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:800}
-.new-tag{background:linear-gradient(135deg,#ff4081,#f50057);color:#fff;font-size:10px;padding:3px 7px;border-radius:6px;font-weight:900}
-.desc{background:rgba(0,0,0,0.38);border-left:3px solid #7c4dff;padding:11px 13px;border-radius:11px;font-size:14px;color:#e2e8f0;margin-bottom:14px;line-height:1.45;white-space:pre-wrap}
-
-.actions{display:flex;gap:8px;margin-bottom:10px}
-.btn{flex:1;display:block;text-align:center;background:linear-gradient(135deg,#00c853,#00e676);color:#03210f;padding:13px;border-radius:13px;font-weight:900;text-decoration:none;font-size:15px;box-shadow:0 5px 18px rgba(0,230,118,0.28)}
-.btn:active{transform:scale(0.97)}
-.btn-icon{width:46px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:#fff;border-radius:13px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-
-.social-bar{display:flex;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06)}
-.soc-btn{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:#cbd5e1;padding:9px 12px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:0.2s}
-.soc-btn.liked{background:rgba(255,64,129,0.18);border-color:rgba(255,64,129,0.5);color:#ff80ab}
-
-.cmt-box{display:none;margin-top:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:12px}
-.cmt-box.open{display:block}
-.cmt-list{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.cmt-item{background:rgba(255,255,255,0.04);padding:8px 10px;border-radius:9px;font-size:13px}
-.cmt-author{font-weight:800;color:#00e5ff;font-size:12px;margin-bottom:2px}
-.cmt-text{color:#e2e8f0;line-height:1.35;word-break:break-word}
-.cmt-empty{font-size:12.5px;color:#64748b;text-align:center;padding:8px 0}
-.cmt-form{display:flex;flex-direction:column;gap:7px}
-.cmt-form input{background:rgba(18,21,32,0.9);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:9px 11px;border-radius:9px;font-size:13px;outline:none}
-.cmt-row{display:flex;gap:7px}
-.cmt-row input{flex:1}
-.cmt-send{background:#7c4dff;color:#fff;border:none;padding:0 14px;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}
-
-.empty{text-align:center;color:#94a3b8;padding:35px 20px;background:rgba(18,21,32,0.85);border:1px dashed rgba(255,255,255,0.12);border-radius:20px;font-size:14px}
-footer{margin-top:28px;text-align:center;padding:22px 16px;background:rgba(18,21,32,0.85);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.09);border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,0.4)}
-.sup-text{font-size:13.5px;color:#cbd5e1;margin-bottom:14px;line-height:1.45}
-.btn-tg{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#24A1DE,#0088cc);color:#fff;padding:12px 22px;border-radius:13px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 5px 18px rgba(36,161,222,0.35)}
+.chip{background:rgba(18,21,32,.88);border:1px solid rgba(255,255,255,.09);color:#94a3b8;padding:8px 14px;border-radius:12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.active{background:#7c4dff;color:#fff;border-color:#7c4dff}
+.sec{font-size:12px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:12px;padding:0 4px;display:flex;justify-content:space-between}
+.card{background:rgba(18,21,32,.9);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00e5ff,#7c4dff)}
+.top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.ico{width:48px;height:48px;background:rgba(124,77,255,.25);border:1px solid rgba(0,229,255,.35);color:#00e5ff;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
+.title{font-size:17px;font-weight:800;margin-bottom:5px;line-height:1.25}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.size{background:rgba(0,229,255,.12);color:#00e5ff;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:800}
+.new{background:#f50057;color:#fff;font-size:10px;padding:3px 7px;border-radius:6px;font-weight:900}
+.desc{background:rgba(0,0,0,.38);border-left:3px solid #7c4dff;padding:11px 13px;border-radius:11px;font-size:14px;color:#e2e8f0;margin-bottom:14px;line-height:1.45;white-space:pre-wrap}
+.acts{display:flex;gap:8px;margin-bottom:10px}
+.btn{flex:1;display:block;text-align:center;background:linear-gradient(135deg,#00c853,#00e676);color:#03210f;padding:13px;border-radius:13px;font-weight:900;text-decoration:none;font-size:15px}
+.btn-sh{width:46px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:13px;font-size:16px;cursor:pointer}
+.soc{display:flex;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.s-btn{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#cbd5e1;padding:9px 12px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.s-btn.liked{background:rgba(255,64,129,.18);border-color:rgba(255,64,129,.5);color:#ff80ab}
+.c-box{display:none;margin-top:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px}
+.c-box.open{display:block}
+.c-list{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.c-item{background:rgba(255,255,255,.04);padding:8px 10px;border-radius:9px;font-size:13px}
+.c-auth{font-weight:800;color:#00e5ff;font-size:12px;margin-bottom:2px}
+.c-empty{font-size:12.5px;color:#64748b;text-align:center;padding:6px 0}
+.c-form{display:flex;flex-direction:column;gap:7px}
+.c-form input{background:rgba(18,21,32,.9);border:1px solid rgba(255,255,255,.1);color:#fff;padding:9px 11px;border-radius:9px;font-size:13px;outline:none}
+.c-row{display:flex;gap:7px}
+.c-row input{flex:1}
+.c-send{background:#7c4dff;color:#fff;border:none;padding:0 14px;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}
+.empty{text-align:center;color:#94a3b8;padding:35px 20px;background:rgba(18,21,32,.88);border:1px dashed rgba(255,255,255,.12);border-radius:20px;font-size:14px}
+footer{margin-top:28px;text-align:center;padding:22px 16px;background:rgba(18,21,32,.88);border:1px solid rgba(255,255,255,.09);border-radius:22px}
+.sup{font-size:13.5px;color:#cbd5e1;margin-bottom:14px;line-height:1.45}
+.btn-tg{display:inline-flex;align-items:center;gap:8px;background:#24A1DE;color:#fff;padding:12px 22px;border-radius:13px;font-size:14px;font-weight:800;text-decoration:none}
 .copy{font-size:11px;color:#64748b;margin-top:15px}
 </style>
 </head>
 <body>
 <div class="wrap">
-
 <header>
-  <div class="logo">⚡ FUNDIK MODS</div>
-  <div class="author-badge">by Фунтик Mods</div>
-  <div class="about">Добро пожаловать! Здесь регулярно публикуются проверенные моды, взломы и интересные приложения для Android. Все файлы проверены и доступны для свободного скачивания.</div>
+<div class="logo">⚡ FUNDIK MODS</div>
+<div class="badge-auth">by Фунтик Mods</div>
+<div class="about">Добро пожаловать! Здесь регулярно публикуются проверенные моды, взломы и интересные приложения для Android. Все файлы проверены и доступны для свободного скачивания.</div>
 </header>
-
-<div class="search-box">
-  <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по модам и приложениям..." oninput="applyFilter()">
-</div>
-
+<input type="text" class="s-in" id="sIn" placeholder="🔍 Поиск по модам и приложениям..." oninput="flt()">
 <div class="chips">
-  <button class="chip active" onclick="setTag('ALL',this)">🔥 Все моды</button>
-  <button class="chip" onclick="setTag('granny',this)">👵 Granny</button>
-  <button class="chip" onclick="setTag('evil',this)">⛪ Evil Nun</button>
+<button class="chip active" onclick="tag('ALL',this)">🔥 Все моды</button>
+<button class="chip" onclick="tag('granny',this)">👵 Granny</button>
+<button class="chip" onclick="tag('evil',this)">⛪ Evil Nun</button>
 </div>
-
-<div class="sec-title"><span>Каталог файлов</span><span id="countText">Загрузка...</span></div>
-
-<div id="cardsContainer">
-  <div class="empty">Загрузка модов из облака...</div>
-</div>
-
+<div class="sec"><span>Каталог файлов</span><span id="cnt">Загрузка...</span></div>
+<div id="box"><div class="empty">Загрузка модов...</div></div>
 <footer>
-  <div class="sup-text">Возникли вопросы, не работает ссылка или нужна дополнительная поддержка? Напишите мне в Telegram:</div>
-  <a id="tgLink" href="#" target="_blank" class="btn-tg">✈️ Написать @pesiter1420</a>
-  <div class="copy">© 2026 by Фунтик Mods • Все права защищены</div>
+<div class="sup">Возникли вопросы, не работает ссылка или нужна дополнительная поддержка? Напишите мне в Telegram:</div>
+<a id="tg" href="#" target="_blank" class="btn-tg">✈️ Написать @pesiter1420</a>
+<div class="copy">© 2026 by Фунтик Mods • Все права защищены</div>
 </footer>
-
 </div>
-
 <script>
-document.getElementById('tgLink').href = ['https:/','t.me','pesiter1420'].join('/');
-const SHEET_ID = '1uByME3upLj_fg9lPqIdn5Nu7uupnmMru4Y0XgUTtoFE';
-const SHEET_URL = ['https:/','https://google.com','spreadsheets','d',SHEET_ID,'gviz','tq?tqx=out:json'].join('/');
+const P = 'https:' + '//';
+document.getElementById('tg').href = P + 't.me/pesiter1420';
+const SID = '1uByME3upLj_fg9lPqIdn5Nu7uupnmMru4Y0XgUTtoFE';
+const SURL = P + 'docs.' + 'google.' + 'com/spreadsheets/d/' + SID + '/gviz/tq?tqx=out:json';
+const SB = P + 'lbgvuiqliprltsfrrzx.' + 'supabase.' + 'co/rest/v1/items';
+const KEY = 'sb_publishable_rsDX6nggXrnSs_uSN5vo4g_9IeZGeZj';
+const HDR = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' };
 
-const SB_URL = ['https:/','lbgvuiqliprltsfrrzx.supabase.co','rest','v1','items'].join('/');
-const SB_KEY = 'sb_publishable_rsDX6nggXrnSs_uSN5vo4g_9IeZGeZj';
-const SB_HEADERS = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+let mods = new Array();
+let cur = 'ALL';
+let likes = {};
+let cmts = {};
+let opened = {};
 
-let allMods = [];
-let activeTag = 'ALL';
-let likesMap = {};
-let commentsMap = {};
-let openComments = {};
-
-function esc(s) {
-  return s ? String(s).replace(/[&<>'"]/g, t => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t])) : '';
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  return e;
 }
 
-function fixUrl(u) {
+function fix(u) {
   if (!u) return '#';
-  return u.startsWith('http') ? u : 'https://' + u;
+  return u.startsWith('http') ? u : P + u;
 }
 
-function shareMod(title) {
-  const siteUrl = window.location.href;
-  if (navigator.share) {
-    navigator.share({ title: title + ' — FUNDIK MODS', url: siteUrl });
-  } else {
-    navigator.clipboard.writeText(siteUrl);
-    alert('Ссылка на сайт скопирована!');
-  }
+function shr(t) {
+  const u = location.href;
+  if (navigator.share) navigator.share({ title: t, url: u });
+  else { navigator.clipboard.writeText(u); alert('Ссылка скопирована!'); }
 }
 
-async function loadSocial() {
+async function loadSoc() {
   try {
-    const res = await fetch(SB_URL + '?select=*&order=id.desc', { headers: SB_HEADERS });
-    const rows = await res.json();
-    likesMap = {};
-    commentsMap = {};
+    const r = await fetch(SB + '?select=*&order=id.desc', { headers: HDR });
+    const rows = await r.json();
+    likes = {};
+    cmts = {};
     if (Array.isArray(rows)) {
-      rows.forEach(r => {
-        if (!r.file_name) return;
-        if (r.file_name.startsWith('LIKE:')) {
-          const key = r.file_name.slice(5);
-          likesMap[key] = (likesMap[key] || 0) + 1;
-        } else if (r.file_name.startsWith('CMT:')) {
-          const key = r.file_name.slice(4);
-          if (!commentsMap[key]) commentsMap[key] = [];
-return true;
-});
-document.getElementById('countText').innerText = 'Найдено: ' + filtered.length;
-drawCards(filtered);
+      rows.forEach(function(x) {
+        if (!x.file_name) return;
+        if (x.file_name.startsWith('LIKE:')) {
+          const k = x.file_name.slice(5);
+          likes[k] = (likes[k] || 0) + 1;
+        } else if (x.file_name.startsWith('CMT:')) {
+          const k = x.file_name.slice(4);
+          if (!cmts[k]) cmts[k] = new Array();
+          cmts[k].push({ a: x.file_url || 'Гость', t: x.description || '' });
+        }
+      });
+    }
+  } catch (e) {}
 }
-function drawCards(list) {
-const box = document.getElementById('cardsContainer');
-if (!list.length) {
-box.innerHTML = 'Ничего не найдено';
+
+async function like(i) {
+  const m = mods[i];
+  if (!m) return;
+  if (localStorage.getItem('lk_' + m.t)) return alert('Вы уже поставили лайк!');
+  localStorage.setItem('lk_' + m.t, '1');
+  likes[m.t] = (likes[m.t] || 0) + 1;
+  flt();
+  await fetch(SB, {
+    method: 'POST',
+    headers: HDR,
+    body: JSON.stringify({ file_name: 'LIKE:' + m.t, file_url: '1', description: '', file_size: 1 })
+  });
+}
+
+function togC(i) {
+  opened[i] = !opened[i];
+  const e = document.getElementById('cb_' + i);
+  if (e) e.classList.toggle('open', opened[i]);
+}
+
+async function sndC(i, ni, ti) {
+  const m = mods[i];
+  const a = ni.value.trim() || 'Подписчик';
+  const t = ti.value.trim();
+  if (!t) return alert('Напишите комментарий!');
+  ti.value = '';
+  if (!cmts[m.t]) cmts[m.t] = new Array();
+  cmts[m.t].unshift({ a: a, t: t });
+  opened[i] = true;
+  flt();
+  await fetch(SB, {
+    method: 'POST',
+    headers: HDR,
+    body: JSON.stringify({ file_name: 'CMT:' + m.t, file_url: a, description: t, file_size: 1 })
+  });
+}
+
+async function init() {
+  const b = document.getElementById('box');
+  const c = document.getElementById('cnt');
+  try {
+    await loadSoc();
+    const r = await fetch(SURL);
+    const txt = await r.text();
+    const j = JSON.parse(txt.substring(47).slice(0, -2));
+    mods = new Array();
+    j.table.rows.forEach(function(r) {
+      if (!r.c) return;
+      const t = r.c[0] && r.c[0].v ? String(r.c[0].v).trim() : '';
+      const s = r.c[1] && r.c[1].v ? String(r.c[1].v).trim() : '';
+      const d = r.c[2] && r.c[2].v ? String(r.c[2].v).trim() : '';
+      const u = r.c[3] && r.c[3].v ? String(r.c[3].v).trim() : '';
+      if (t && t.toLowerCase() !== 'title' && u) {
+mods.push({ t: t, s: s, d: d, u: fix(u) });
+}
+});
+mods.reverse();
+mods.forEach(function(m, i) { m.i = i; });
+flt();
+} catch (e) {
+c.textContent = 'Ошибка';
+b.innerHTML = '';
+b.appendChild(el('div', 'empty', 'Ошибка загрузки таблицы. Проверьте доступ по ссылке.'));
+}
+}
+function tag(g, btn) {
+cur = g;
+document.querySelectorAll('.chip').forEach(function(x) { x.classList.remove('active'); });
+btn.classList.add('active');
+flt();
+}
+function flt() {
+const q = document.getElementById('sIn').value.toLowerCase();
+const res = mods.filter(function(m) {
+const txt = (m.t + ' ' + m.d).toLowerCase();
+return txt.includes(q) && (cur === 'ALL' || txt.includes(cur));
+});
+document.getElementById('cnt').textContent = 'Найдено: ' + res.length;
+draw(res);
+}
+function draw(arr) {
+const b = document.getElementById('box');
+b.innerHTML = '';
+if (!arr.length) {
+b.appendChild(el('div', 'empty', 'Ничего не найдено'));
 return;
 }
-box.innerHTML = list.map((m, pos) => {
-const isNew = pos === 0 && activeTag === 'ALL' && !document.getElementById('searchInput').value;
-const newBadge = isNew ? 'NEW' : '';
-const sizeHTML = m.size ? '' + esc(m.size) + '' : '';
-const descHTML = m.desc ? '' + esc(m.desc) + '' : '';
-const likes = likesMap[m.title] || 0;
-const isLiked = localStorage.getItem('liked_' + m.title) ? ' liked' : '';
-const cmts = commentsMap[m.title] || [];
-const cmtOpen = openComments[m.idx] ? ' open' : '';
-const cmtItems = cmts.length
-? cmts.map(c => '' + esc(c.author) + '' + esc(c.text) + '').join('')
-: 'Пока нет комментариев. Будь первым!';
-return '' +
-'APK' + esc(m.title) + '' + sizeHTML + newBadge + '' +
-descHTML +
-'⬇ Скачать файл🔗' +
-'❤️ ' + likes + '💬 Комментарии (' + cmts.length + ')' +
-'' + cmtItems + '➤' +
-'';
-}).join('');
+arr.forEach(function(m, p) {
+const card = el('div', 'card');
+const top = el('div', 'top');
+top.appendChild(el('div', 'ico', 'APK'));
+const meta = el('div');
+meta.appendChild(el('div', 'title', m.t));
+const badges = el('div', 'badges');
+if (m.s) badges.appendChild(el('span', 'size', m.s));
+if (p === 0 && cur === 'ALL' && !document.getElementById('sIn').value) {
+badges.appendChild(el('span', 'new', 'NEW'));
 }
-loadMods();
-<FollowUp>
-Напиши, как работают **лайки и комментарии** после обновления файла на GitHub, или скажи, нужно ли добавить ещё что-то в оформление сайта.
-</FollowUp
-
-
+meta.appendChild(badges);
+top.appendChild(meta);
+card.appendChild(top);
+if (m.d) card.appendChild(el('div', 'desc', m.d));
+const acts = el('div', 'acts');
+const dl = el('a', 'btn', '⬇ Скачать файл');
+dl.href = m.u;
+dl.target = '_blank';
+acts.appendChild(dl);
+const sh = el('button', 'btn-sh', '🔗');
+sh.onclick = function() { shr(m.t); };
+acts.appendChild(sh);
+card.appendChild(acts);
+const soc = el('div', 'soc');
+const lkCount = likes[m.t] || 0;
+const isLiked = localStorage.getItem('lk_' + m.t);
+const lBtn = el('button', isLiked ? 's-btn liked' : 's-btn', '❤️ ' + lkCount);
+lBtn.onclick = function() { like(m.i); };
+soc.appendChild(lBtn);
+const cListArr = cmts[m.t] || new Array();
+const cBtn = el('button', 's-btn', '💬 Комментарии (' + cListArr.length + ')');
+cBtn.onclick = function() { togC(m.i); };
+soc.appendChild(cBtn);
+card.appendChild(soc);
+const cBox = el('div', opened[m.i] ? 'c-box open' : 'c-box');
+cBox.id = 'cb_' + m.i;
+const cList = el('div', 'c-list');
+if (cListArr.length) {
+cListArr.forEach(function(item) {
+const cItem = el('div', 'c-item');
+cItem.appendChild(el('div', 'c-auth', item.a));
+cItem.appendChild(el('div', '', item.t));
+cList.appendChild(cItem);
+});
+} else {
+cList.appendChild(el('div', 'c-empty', 'Пока нет комментариев. Будь первым!'));
+}
+cBox.appendChild(cList);
+const form = el('div', 'c-form');
+const nIn = el('input');
+nIn.placeholder = 'Ваше имя';
+form.appendChild(nIn);
+const row = el('div', 'c-row');
+const tIn = el('input');
+tIn.placeholder = 'Написать комментарий...';
+row.appendChild(tIn);
+const sBtn = el('button', 'c-send', '➤');
+sBtn.onclick = function() { sndC(m.i, nIn, tIn); };
+row.appendChild(sBtn);
+form.appendChild(row);
+cBox.appendChild(form);
+card.appendChild(cBox);
+b.appendChild(card);
+});
+}
+init();
