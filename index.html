@@ -180,104 +180,118 @@ async function init() {
       const d = r.c[2] && r.c[2].v ? String(r.c[2].v).trim() : '';
       const u = r.c[3] && r.c[3].v ? String(r.c[3].v).trim() : '';
       if (t && t.toLowerCase() !== 'title' && u) {
-mods.push({ t: t, s: s, d: d, u: fix(u) });
+        mods.push({ t: t, s: s, d: d, u: fix(u) });
+      }
+    });
+    mods.reverse();
+    mods.forEach(function(m, i) { m.i = i; });
+    flt();
+  } catch (e) {
+    c.textContent = 'Ошибка';
+    b.innerHTML = '';
+    b.appendChild(el('div', 'empty', 'Ошибка загрузки таблицы. Проверьте доступ по ссылке.'));
+  }
 }
-});
-mods.reverse();
-mods.forEach(function(m, i) { m.i = i; });
-flt();
-} catch (e) {
-c.textContent = 'Ошибка';
-b.innerHTML = '';
-b.appendChild(el('div', 'empty', 'Ошибка загрузки таблицы. Проверьте доступ по ссылке.'));
-}
-}
+
 function tag(g, btn) {
-cur = g;
-document.querySelectorAll('.chip').forEach(function(x) { x.classList.remove('active'); });
-btn.classList.add('active');
-flt();
+  cur = g;
+  document.querySelectorAll('.chip').forEach(function(x) { x.classList.remove('active'); });
+  btn.classList.add('active');
+  flt();
 }
+
 function flt() {
-const q = document.getElementById('sIn').value.toLowerCase();
-const res = mods.filter(function(m) {
-const txt = (m.t + ' ' + m.d).toLowerCase();
-return txt.includes(q) && (cur === 'ALL' || txt.includes(cur));
-});
-document.getElementById('cnt').textContent = 'Найдено: ' + res.length;
-draw(res);
+  const q = document.getElementById('sIn').value.toLowerCase();
+  const res = mods.filter(function(m) {
+    const txt = (m.t + ' ' + m.d).toLowerCase();
+    return txt.includes(q) && (cur === 'ALL' || txt.includes(cur));
+  });
+  document.getElementById('cnt').textContent = 'Найдено: ' + res.length;
+  draw(res);
 }
+
 function draw(arr) {
-const b = document.getElementById('box');
-b.innerHTML = '';
-if (!arr.length) {
-b.appendChild(el('div', 'empty', 'Ничего не найдено'));
-return;
+  const b = document.getElementById('box');
+  b.innerHTML = '';
+  if (!arr.length) {
+    b.appendChild(el('div', 'empty', 'Ничего не найдено'));
+    return;
+  }
+  arr.forEach(function(m, p) {
+    const card = el('div', 'card');
+    const top = el('div', 'top');
+    top.appendChild(el('div', 'ico', 'APK'));
+    const meta = el('div');
+    meta.appendChild(el('div', 'title', m.t));
+    const badges = el('div', 'badges');
+    if (m.s) badges.appendChild(el('span', 'size', m.s));
+    if (p === 0 && cur === 'ALL' && !document.getElementById('sIn').value) {
+      badges.appendChild(el('span', 'new', 'NEW'));
+    }
+    meta.appendChild(badges);
+    top.appendChild(meta);
+    card.appendChild(top);
+
+    if (m.d) card.appendChild(el('div', 'desc', m.d));
+
+    const acts = el('div', 'acts');
+    const dl = el('a', 'btn', '⬇ Скачать файл');
+    dl.href = m.u;
+    dl.target = '_blank';
+    acts.appendChild(dl);
+    const sh = el('button', 'btn-sh', '🔗');
+    sh.onclick = function() { shr(m.t); };
+    acts.appendChild(sh);
+    card.appendChild(acts);
+
+    const soc = el('div', 'soc');
+    const lkCount = likes[m.t] || 0;
+    const isLiked = localStorage.getItem('lk_' + m.t);
+    const lBtn = el('button', isLiked ? 's-btn liked' : 's-btn', '❤️ ' + lkCount);
+    lBtn.onclick = function() { like(m.i); };
+    soc.appendChild(lBtn);
+
+    const cListArr = cmts[m.t] || new Array();
+    const cBtn = el('button', 's-btn', '💬 Комментарии (' + cListArr.length + ')');
+    cBtn.onclick = function() { togC(m.i); };
+    soc.appendChild(cBtn);
+    card.appendChild(soc);
+
+    const cBox = el('div', opened[m.i] ? 'c-box open' : 'c-box');
+    cBox.id = 'cb_' + m.i;
+    const cList = el('div', 'c-list');
+    if (cListArr.length) {
+      cListArr.forEach(function(item) {
+        const cItem = el('div', 'c-item');
+        cItem.appendChild(el('div', 'c-auth', item.a));
+        cItem.appendChild(el('div', '', item.t));
+        cList.appendChild(cItem);
+      });
+    } else {
+      cList.appendChild(el('div', 'c-empty', 'Пока нет комментариев. Будь первым!'));
+    }
+    cBox.appendChild(cList);
+
+    const form = el('div', 'c-form');
+    const nIn = el('input');
+    nIn.placeholder = 'Ваше имя';
+    form.appendChild(nIn);
+    const row = el('div', 'c-row');
+    const tIn = el('input');
+    tIn.placeholder = 'Написать комментарий...';
+    row.appendChild(tIn);
+    const sBtn = el('button', 'c-send', '➤');
+    sBtn.onclick = function() { sndC(m.i, nIn, tIn); };
+    row.appendChild(sBtn);
+    form.appendChild(row);
+    cBox.appendChild(form);
+    card.appendChild(cBox);
+
+    b.appendChild(card);
+  });
 }
-arr.forEach(function(m, p) {
-const card = el('div', 'card');
-const top = el('div', 'top');
-top.appendChild(el('div', 'ico', 'APK'));
-const meta = el('div');
-meta.appendChild(el('div', 'title', m.t));
-const badges = el('div', 'badges');
-if (m.s) badges.appendChild(el('span', 'size', m.s));
-if (p === 0 && cur === 'ALL' && !document.getElementById('sIn').value) {
-badges.appendChild(el('span', 'new', 'NEW'));
-}
-meta.appendChild(badges);
-top.appendChild(meta);
-card.appendChild(top);
-if (m.d) card.appendChild(el('div', 'desc', m.d));
-const acts = el('div', 'acts');
-const dl = el('a', 'btn', '⬇ Скачать файл');
-dl.href = m.u;
-dl.target = '_blank';
-acts.appendChild(dl);
-const sh = el('button', 'btn-sh', '🔗');
-sh.onclick = function() { shr(m.t); };
-acts.appendChild(sh);
-card.appendChild(acts);
-const soc = el('div', 'soc');
-const lkCount = likes[m.t] || 0;
-const isLiked = localStorage.getItem('lk_' + m.t);
-const lBtn = el('button', isLiked ? 's-btn liked' : 's-btn', '❤️ ' + lkCount);
-lBtn.onclick = function() { like(m.i); };
-soc.appendChild(lBtn);
-const cListArr = cmts[m.t] || new Array();
-const cBtn = el('button', 's-btn', '💬 Комментарии (' + cListArr.length + ')');
-cBtn.onclick = function() { togC(m.i); };
-soc.appendChild(cBtn);
-card.appendChild(soc);
-const cBox = el('div', opened[m.i] ? 'c-box open' : 'c-box');
-cBox.id = 'cb_' + m.i;
-const cList = el('div', 'c-list');
-if (cListArr.length) {
-cListArr.forEach(function(item) {
-const cItem = el('div', 'c-item');
-cItem.appendChild(el('div', 'c-auth', item.a));
-cItem.appendChild(el('div', '', item.t));
-cList.appendChild(cItem);
-});
-} else {
-cList.appendChild(el('div', 'c-empty', 'Пока нет комментариев. Будь первым!'));
-}
-cBox.appendChild(cList);
-const form = el('div', 'c-form');
-const nIn = el('input');
-nIn.placeholder = 'Ваше имя';
-form.appendChild(nIn);
-const row = el('div', 'c-row');
-const tIn = el('input');
-tIn.placeholder = 'Написать комментарий...';
-row.appendChild(tIn);
-const sBtn = el('button', 'c-send', '➤');
-sBtn.onclick = function() { sndC(m.i, nIn, tIn); };
-row.appendChild(sBtn);
-form.appendChild(row);
-cBox.appendChild(form);
-card.appendChild(cBox);
-b.appendChild(card);
-});
-}
+
 init();
+</script>
+</body>
+</html>
